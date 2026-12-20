@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko" data-ga-turn="move">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>문장 잇기 밴드</title>
+<meta name="claude:search" content="관계대명사 who, which, that, whose로 두 문장을 하나로 잇는 영어 문법 리듬 게임입니다. 뒤 문장에서 겹치는 말을 눌러 지우고 알맞은 연결어를 고르면 골목 무대의 4인조 밴드가 연주하고 관객이 모입니다. 만화풍 거리 공연 그림으로 꾸민 마이크로러닝 숙제 게임입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="tokens.css" data-ga-style>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="world" data-ga-world data-ga-art-stage>
+  <canvas id="stage" role="img" aria-label="해 질 녘 골목 무대 위의 4인조 밴드와 관객"></canvas>
+</div>
+
+<div id="hud">
+  <div id="hype" class="meter" data-ga-hud="critical" data-ga-meter="hype" data-ga-min="0" data-ga-max="10">
+    <span class="lbl">관객</span> <b class="val"></b> <span class="dots" aria-hidden="true"></span>
+  </div>
+  <div id="tips" class="meter" data-ga-hud="status" data-ga-meter="tips">
+    <span class="star" aria-hidden="true">★</span><span class="lbl">별</span> <b class="val"></b>
+  </div>
+  <div id="song" data-ga-hud="reference"></div>
+  <button type="button" id="mute" aria-label="소리 끄기">🔊</button>
+</div>
+
+<section id="sheet" class="ticket" hidden aria-live="polite">
+  <div class="sheet-top"><span id="tag" class="tag"></span><span id="count" class="count"></span></div>
+  <p id="lineA" class="line"></p>
+  <p id="lineB" class="line chips"></p>
+  <p id="answer" class="line answer" hidden></p>
+  <div id="timer" hidden><i></i></div>
+</section>
+
+<div id="bubble" class="bubble" hidden aria-live="polite"><span></span></div>
+
+<div id="tray">
+  <p id="step" class="step"></p>
+  <div id="pads"></div>
+  <div id="tools">
+    <button type="button" id="hint" class="ghost">힌트</button>
+    <button type="button" id="next" class="go" hidden>다음 마디 ▶</button>
+  </div>
+</div>
+
+<section id="card" class="ticket overlay" hidden></section>
+
+<script src="ga-kernel.js"></script>
+<script src="rules.js"></script>
+<script src="audio.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
